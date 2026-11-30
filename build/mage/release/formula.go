@@ -23,7 +23,6 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"strings"
 	"text/template"
 
 	"github.com/elastic/harp/build/artifact"
@@ -36,7 +35,6 @@ var formulaTemplate = `# typed: false
 class {{ .Formula }} < Formula
   desc "{{ .Description }}"
   homepage "https://{{ .Repository }}"
-  version "{{ .Version }}"
   license "Apache-2.0"
 
   on_macos do
@@ -128,7 +126,6 @@ type formulaModel struct {
 	Formula     string
 	Description string
 	Release     string
-	Version     string
 }
 
 // HomebrewFormula generates HomeBrew formula for given command.
@@ -163,14 +160,12 @@ func HomebrewFormula(cmd *artifact.Command) func() error {
 		// Merge data
 		var buf bytes.Buffer
 		release := os.Getenv("RELEASE")
-		version := strings.TrimPrefix(release, "v")
 		if errTmpl := formulaTpl.Execute(&buf, &formulaModel{
 			Repository:  cmd.Package,
 			Bin:         cmd.Kebab(),
 			Formula:     cmd.Camel(),
 			Description: cmd.Description,
 			Release:     release,
-			Version:     version,
 		}); errTmpl != nil {
 			return errTmpl
 		}
