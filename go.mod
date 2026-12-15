@@ -6,7 +6,7 @@ replace github.com/satori/go.uuid => github.com/satori/go.uuid v1.2.1-0.20181028
 
 // GHSA
 require (
-	filippo.io/age v1.3.2
+	filippo.io/age v1.4.0
 	filippo.io/edwards25519 v1.2.0
 	github.com/MakeNowJust/heredoc/v2 v2.0.1
 	github.com/Masterminds/semver/v3 v3.5.0
