@@ -23,7 +23,7 @@ require (
 	github.com/fernet/fernet-go v0.0.0-20240119011108-303da6aec611
 	github.com/go-akka/configuration v0.0.0-20200606091224-a002c0330665
 	github.com/go-jose/go-jose/v4 v4.1.9
-	github.com/go-ozzo/ozzo-validation/v4 v4.5.0
+	github.com/go-ozzo/ozzo-validation/v4 v4.7.0
 	github.com/go-zookeeper/zk v1.0.4
 	github.com/gobwas/glob v1.1.0
 	github.com/golang/mock v1.6.0
