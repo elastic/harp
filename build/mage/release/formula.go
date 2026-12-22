@@ -23,6 +23,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 	"text/template"
 
 	"github.com/elastic/harp/build/artifact"
@@ -35,6 +36,9 @@ var formulaTemplate = `# typed: false
 class {{ .Formula }} < Formula
   desc "{{ .Description }}"
   homepage "https://{{ .Repository }}"
+{{- if .Version }}
+  version "{{ .Version }}"
+{{- end }}
   license "Apache-2.0"
 
   on_macos do
@@ -126,6 +130,9 @@ type formulaModel struct {
 	Formula     string
 	Description string
 	Release     string
+	// Version is only set for pre-release tags (e.g. v1.2.3-rc.1), where
+	// Homebrew cannot reliably infer it from the URL.
+	Version string
 }
 
 // HomebrewFormula generates HomeBrew formula for given command.
@@ -160,12 +167,17 @@ func HomebrewFormula(cmd *artifact.Command) func() error {
 		// Merge data
 		var buf bytes.Buffer
 		release := os.Getenv("RELEASE")
+		var version string
+		if v := strings.TrimPrefix(release, "v"); strings.ContainsAny(v, "-+") {
+			version = v
+		}
 		if errTmpl := formulaTpl.Execute(&buf, &formulaModel{
 			Repository:  cmd.Package,
 			Bin:         cmd.Kebab(),
 			Formula:     cmd.Camel(),
 			Description: cmd.Description,
 			Release:     release,
+			Version:     version,
 		}); errTmpl != nil {
 			return errTmpl
 		}
